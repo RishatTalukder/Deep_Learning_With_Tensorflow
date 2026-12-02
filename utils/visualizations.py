@@ -94,3 +94,24 @@ def load_and_resize(filepath, image_shape=(224, 224)):
     image = tf.image.decode_jpeg(image, channels=3)
     image = tf.image.resize(image, image_shape)
     return image
+
+
+import datetime
+from keras import callbacks
+
+def tensorboard_callback(log_dir="logs/fit", experiment_name=""):
+    """
+    Creates a TensorBoard callback to monitor training and validation metrics.
+
+    Parameters:
+    - log_dir: Path to the directory where TensorBoard logs will be saved.
+    - experiment_name: Name of the current experiment (optional).
+    """
+
+    log_dir = log_dir + "/" + experiment_name + datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    
+    tensorboard_callback = callbacks.TensorBoard(log_dir=log_dir)
+
+    print(f"TensorBoard callback created. Logs will be saved to: {log_dir}")
+
+    return tensorboard_callback
